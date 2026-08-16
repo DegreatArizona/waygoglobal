@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-%eivwryf*z&$gt63+tbcu4=q%1#t%w^_r)kr027lhwg(ox6=cb'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['www.waygoglobal.com', 'waygoglobal.com', 'localhost', '127.0.0.1', 'waygoglobal.vercel.app', 'waygoglobal-q5sjjv9w1-degreatarizonagmailcoms-projects.vercel.app']
 
 AUTH_USER_MODEL = "accounts.UserProfile"
 
