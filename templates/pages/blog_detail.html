@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Blog | WayGo Global{% endblock %}
+
+{% block content %}
+<div class="bg-navy text-white py-12">
+  <div class="container mx-auto px-4">
+    <h1 class="text-4xl font-bold mb-4">{{ post.title }}</h1>
+    <div class="flex items-center justify-between text-sm">
+      <div>
+        <span class="mr-4">By {{ post.author.first_name }}</span>
+        <span>{{ post.published_date|date:"M d, Y" }}</span>
+      </div>
+      <span class="bg-gold text-navy px-3 py-1 rounded">{{ post.category }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="container mx-auto px-4 py-12">
+  <div class="grid grid-cols-3 gap-8">
+    <!-- Main Content -->
+    <div class="col-span-2">
+      {% if post.featured_image %}
+      <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-full h-96 object-cover rounded-lg mb-8">
+      {% endif %}
+      
+      <div class="prose prose-lg max-w-none mb-12">
+        {{ post.content|safe }}
+      </div>
+
+      <!-- Comments Section -->
+      <div class="border-t pt-8">
+        <h3 class="text-2xl font-bold mb-6">Comments ({{ comments.count }})</h3>
+        
+        {% for comment in comments %}
+        <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+          <div class="flex justify-between items-start mb-2">
+            <h4 class="font-bold">{{ comment.name }}</h4>
+            <span class="text-sm text-gray-500">{{ comment.created_at|date:"M d, Y" }}</span>
+          </div>
+          <p class="text-gray-700">{{ comment.message }}</p>
+        </div>
+        {% empty %}
+        <p class="text-gray-500">No comments yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div>
+      <!-- Related Posts -->
+      {% if related_posts %}
+      <div class="mb-8">
+        <h3 class="text-xl font-bold mb-4 pb-2 border-b-2 border-gold">Related Posts</h3>
+        {% for related in related_posts %}
+        <div class="mb-4 pb-4 border-b">
+          <a href="{% url 'blog_detail' related.slug %}" class="font-bold text-navy hover:text-gold transition">
+            {{ related.title|truncatewords:8 }}
+          </a>
+          <p class="text-sm text-gray-500">{{ related.published_date|date:"M d, Y" }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Categories -->
+      <div class="bg-gray-50 p-6 rounded-lg">
+        <h3 class="text-lg font-bold mb-4">Categories</h3>
+        <ul class="space-y-2">
+          <li><a href="{% url 'blog' %}" class="text-navy hover:text-gold">All Posts</a></li>
+          {% for cat in categories %}
+          <li><a href="{% url 'blog_category' cat.slug %}" class="text-navy hover:text-gold">{{ cat.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); color: white; padding: 80px 0; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: var(--spacing-lg);">Get In Touch</h1>
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9);">We're here to help with any questions about your travel plans</p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-2xl);">
+            <!-- Contact Form -->
+            <div>
+                <h2 style="margin-bottom: var(--spacing-lg);">Send us a Message</h2>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div style="background-color: #d4edda; color: var(--info); padding: var(--spacing-md); border-radius: var(--radius-md);">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                <form method="POST" style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg);">
+                    {% csrf_token %}
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display:block;font-weight:600;margin-bottom:var(--spacing-sm);">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            value="{{ form.full_name.value|default:'' }}"
+                            placeholder="Your name"
+                            required
+                            style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:var(--radius-md);">
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display:block;font-weight:600;margin-bottom:var(--spacing-sm);">
+                            Phone number *
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            value="{{ form.phone.value|default:'' }}"
+                            placeholder="Include country code, e.g., +234 for Nigeria"
+                            required
+                            style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:var(--radius-md);">
+                        </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display:block;font-weight:600;margin-bottom:var(--spacing-sm);">
+                            Email Address *
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ form.email.value|default:'' }}"
+                            placeholder="your@email.com"
+                            required
+                            style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:var(--radius-md);">
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display:block;font-weight:600;margin-bottom:var(--spacing-sm);">
+                            Country of residence *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="country"
+                            value="{{ form.country.value|default:'' }}"
+                            placeholder="Your country of residence"
+                            required
+                            style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:var(--radius-md);">
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display:block;font-weight:600;margin-bottom:var(--spacing-sm);">
+                            Subject *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            value="{{ form.subject.value|default:'' }}"
+                            placeholder="How can we help?"
+                            required
+                            style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:var(--radius-md);">
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <label style="display:block;font-weight:600;margin-bottom:var(--spacing-sm);">
+                            Message *
+                        </label>
+
+                        <textarea
+                            name="message"
+                            rows="5"
+                            required
+                            placeholder="Your message here..."
+                            style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:var(--radius-md);font-family:inherit;">{{ form.message.value|default:'' }}</textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-secondary btn-lg"
+                        style="width:100%;">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Contact Info -->
+            <div>
+                <h2 style="margin-bottom: var(--spacing-lg);">Contact Information</h2>
+                
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                    <h4 style="color: var(--primary); margin-bottom: var(--spacing-md);">📍 Office Address</h4>
+                    <p style="color: var(--gray);">{{site.address}}</p>
+                </div>
+                
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                    <h4 style="color: var(--primary); margin-bottom: var(--spacing-md);">📞 Phone</h4>
+                    <p style="color: var(--gray); font-size: 1.1rem; margin-bottom: var(--spacing-md);">{{site.phone}}</p>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Available {{site.opening_hours}}</p>
+                </div>
+                
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                    <h4 style="color: var(--primary); margin-bottom: var(--spacing-md);">✉️ Email</h4>
+                    <p style="color: var(--gray); margin-bottom: var(--spacing-sm);">
+                        <strong>General Inquiries:</strong><br>
+                        <a href="mailto:info@{{site.site_domain}}" style="color: var(--accent);">info@{{site.site_domain}}</a>
+                    </p>
+                    <p style="color: var(--gray);">
+                        <strong>Support:</strong><br>
+                        <a href="mailto:support@{{site.site_domain}}" style="color: var(--accent);">support@{{site.site_domain}}</a>
+                    </p>
+                </div>
+                
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg);">
+                    <h4 style="color: var(--primary); margin-bottom: var(--spacing-md);">💬 WhatsApp</h4>
+                    <a href="https://wa.me/{{site.whatsapp}}" class="btn btn-secondary" style="width: 100%; text-align: center;">Chat on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Placeholder -->
+<section style="background-color: var(--light-gray); padding: 0;">
+    <div style="width: 100%; height: 400px; background-color: #e9ecef; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+        🗺️
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">Frequently Asked Questions</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="margin-bottom: var(--spacing-lg);">
+                <div style="background-color: var(--light-gray); padding: var(--spacing-lg); border-radius: var(--radius-md); cursor: pointer;" class="faq-toggle">
+                    <h4 style="color: var(--primary); display: flex; justify-content: space-between; align-items: center;">
+                        How do I book a tour?
+                        <span style="font-size: 1.5rem;">+</span>
+                    </h4>
+                </div>
+                <p style="display: none; padding: var(--spacing-lg); color: var(--gray);" class="faq-content">You can browse our tour packages and click "Book Now" to submit your booking request. Our team will get back to you with confirmation and payment details.</p>
+            </div>
+            
+            <div style="margin-bottom: var(--spacing-lg);">
+                <div style="background-color: var(--light-gray); padding: var(--spacing-lg); border-radius: var(--radius-md); cursor: pointer;" class="faq-toggle">
+                    <h4 style="color: var(--primary); display: flex; justify-content: space-between; align-items: center;">
+                        What is your refund policy?
+                        <span style="font-size: 1.5rem;">+</span>
+                    </h4>
+                </div>
+                <p style="display: none; padding: var(--spacing-lg); color: var(--gray);" class="faq-content">We offer full refunds for cancellations made 30 days before your travel date. For cancellations within 30 days, please contact our support team for options.</p>
+            </div>
+            
+            <div style="margin-bottom: var(--spacing-lg);">
+                <div style="background-color: var(--light-gray); padding: var(--spacing-lg); border-radius: var(--radius-md); cursor: pointer;" class="faq-toggle">
+                    <h4 style="color: var(--primary); display: flex; justify-content: space-between; align-items: center;">
+                        How long does visa processing take?
+                        <span style="font-size: 1.5rem;">+</span>
+                    </h4>
+                </div>
+                <p style="display: none; padding: var(--spacing-lg); color: var(--gray);" class="faq-content">Visa processing times vary by country. Check our visa services page for specific timelines for your destination. We recommend applying at least 2-3 months in advance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+        toggle.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('span');
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                icon.textContent = '−';
+            } else {
+                content.style.display = 'none';
+                icon.textContent = '+';
+            }
+        });
+    });
+</script>
+
+{% endblock %}

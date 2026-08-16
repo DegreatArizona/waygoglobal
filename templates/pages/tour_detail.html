@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ tour.title }} - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section style="position: relative; height: 400px; overflow: hidden;">
+    {% if tour.image %}
+        <img src="{{ tour.image.url }}" alt="{{ tour.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+    {% else %}
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%);"></div>
+    {% endif %}
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(11, 61, 145, 0.4);"></div>
+    <div class="container" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+        <h1 style="color: white; font-size: 2.5rem; margin-bottom: var(--spacing-md);">{{ tour.title }}</h1>
+        <p style="font-size: 1.1rem;">{{ tour.destination.name }}, {{ tour.destination.country }}</p>
+    </div>
+</section>
+
+<!-- Content -->
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-2xl);">
+            <!-- Main Content -->
+            <div>
+                <h2 style="margin-bottom: var(--spacing-lg);">About This Tour</h2>
+                <p style="margin-bottom: var(--spacing-lg); line-height: 1.8; color: var(--gray);">{{ tour.description }}</p>
+                
+                <!-- Itinerary -->
+                <h3 style="margin-bottom: var(--spacing-lg); margin-top: var(--spacing-2xl);">Itinerary</h3>
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin-bottom: var(--spacing-2xl); white-space: pre-wrap; font-family: monospace; font-size: 0.9rem; color: var(--dark-gray);">{{ tour.itinerary }}</div>
+                
+                <!-- What's Included -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); margin-bottom: var(--spacing-2xl);">
+                    <div>
+                        <h4 style="color: var(--success); margin-bottom: var(--spacing-md);">✓ What's Included</h4>
+                        <div style="background-color: #f0fdf4; padding: var(--spacing-lg); border-radius: var(--radius-lg);">
+                            <p style="white-space: pre-wrap; font-size: 0.95rem; color: var(--dark-gray);">{{ tour.included }}</p>
+                        </div>
+                    </div>
+                    {% if tour.not_included %}
+                    <div>
+                        <h4 style="color: var(--danger); margin-bottom: var(--spacing-md);">✗ What's Not Included</h4>
+                        <div style="background-color: #fdf2f2; padding: var(--spacing-lg); border-radius: var(--radius-lg);">
+                            <p style="white-space: pre-wrap; font-size: 0.95rem; color: var(--dark-gray);">{{ tour.not_included }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div>
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); position: sticky; top: 100px;">
+                    <h3 style="margin-bottom: var(--spacing-lg);">Tour Details</h3>
+                    
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">Duration</p>
+                        <p style="font-weight: 600; font-size: 1.1rem;">{{ tour.duration_days }} Days</p>
+                    </div>
+                    
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">Difficulty Level</p>
+                        <p style="font-weight: 600; font-size: 1.1rem;">{{ tour.get_difficulty_level_display }}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">Group Size</p>
+                        <p style="font-weight: 600; font-size: 1.1rem;">{{ tour.group_size }}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">Price Per Person</p>
+                        <p style="font-size: 1.8rem; font-weight: 700; color: var(--secondary);">${{ tour.price }}</p>
+                    </div>
+                    
+                    <div style="padding: var(--spacing-lg) 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; margin-bottom: var(--spacing-lg);">
+                        <p style="color: var(--gray); font-size: 0.85rem; margin-bottom: var(--spacing-sm);">Total Price (10 people)</p>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">${{ tour.price|floatformat:2 }} x 10</p>
+                    </div>
+                    
+                    <a href="{% url 'tour_booking' %}" class="btn btn-secondary btn-lg" style="width: 100%; text-align: center; margin-bottom: var(--spacing-md);">Book Now</a>
+                    <a href="{% url 'contact' %}" class="btn btn-outline btn-lg" style="width: 100%; text-align: center;">Customize Tour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Similar Tours -->
+<section class="section section-light">
+    <div class="container">
+        <h2 style="margin-bottom: var(--spacing-2xl); text-align: center;">Similar Tours</h2>
+        <div class="grid-3">
+            {% for similar in similar_tours %}
+            <div class="card">
+                {% if similar.image %}
+                    <img src="{{ similar.image.url }}" alt="{{ similar.title }}" style="width: 100%; height: 200px; object-fit: cover;">
+                {% else %}
+                    <div style="width: 100%; height: 200px; background-color: #e9ecef;"></div>
+                {% endif %}
+                <div class="card-body">
+                    <h4 style="margin-bottom: var(--spacing-sm);">{{ similar.title }}</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-md);">{{ similar.duration_days }} days • {{ similar.destination.name }}</p>
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--secondary); margin-bottom: var(--spacing-md);">${{ similar.price }}</p>
+                    <a href="{% url 'tour_detail' similar.slug %}" class="btn btn-primary" style="width: 100%; text-align: center;">View Tour</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

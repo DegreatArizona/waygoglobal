@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tour Packages - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); color: white; padding: 60px 0;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: var(--spacing-md);">Tour Packages</h1>
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9);">Hand-picked packages for unforgettable adventures</p>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section style="background-color: var(--light-gray); padding: var(--spacing-xl) 0; border-bottom: 1px solid #ddd;">
+    <div class="container">
+        <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap; align-items: center;">
+            <input type="text" id="searchInput" placeholder="Search tours..." style="flex: 1; min-width: 250px; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md);">
+            <select id="difficultyFilter" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); min-width: 150px;">
+                <option value="">All Levels</option>
+                <option value="easy">Easy</option>
+                <option value="moderate">Moderate</option>
+                <option value="difficult">Difficult</option>
+            </select>
+            <select id="priceFilter" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); min-width: 150px;">
+                <option value="">All Prices</option>
+                <option value="budget">Budget (&lt;$1000)</option>
+                <option value="mid">Mid-range ($1000-$3000)</option>
+                <option value="luxury">Luxury (&gt;$3000)</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- Tours Grid -->
+<section class="section">
+    <div class="container">
+        <div class="grid-3" id="toursGrid">
+            {% for tour in tours %}
+            {% with price_range=tour.price|floatformat:0 %}
+            <div class="card" data-difficulty="{{ tour.difficulty_level }}" data-price="{{ price_range|add:0 }}" data-title="{{ tour.title|lower }}">
+                {% if tour.image %}
+                    <img src="{{ tour.image.url }}" alt="{{ tour.title }}" style="width: 100%; height: 280px; object-fit: cover;">
+                {% else %}
+                    <div style="width: 100%; height: 280px; background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); display: flex; align-items: center; justify-content: center;">
+                        <span style="color: white; font-size: 3rem;">✈️</span>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--spacing-md);">
+                        <div>
+                            <span style="display: inline-block; background-color: var(--accent); color: white; padding: 0.25rem 0.75rem; border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 600; margin-bottom: var(--spacing-sm);">{{ tour.get_difficulty_level_display }}</span>
+                            <h3 style="font-size: 1.25rem; margin-top: var(--spacing-sm);">{{ tour.title }}</h3>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: var(--spacing-md);">
+                        <strong>📍 Destination:</strong> {{ tour.destination.name }}
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.85rem;">Duration</p>
+                            <p style="font-weight: 600; font-size: 1rem;">{{ tour.duration_days }} days</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.85rem;">Group Size</p>
+                            <p style="font-weight: 600; font-size: 1rem;">{{ tour.group_size }}</p>
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--gray); font-size: 0.9rem; line-height: 1.5; margin-bottom: var(--spacing-lg); height: 60px; overflow: hidden;">{{ tour.description|truncatewords:20 }}</p>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: var(--spacing-lg); border-top: 1px solid #eee;">
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.85rem;">Starting at</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; color: var(--secondary);">${{ tour.price }}</p>
+                        </div>
+                        <a href="{% url 'tour_detail' tour.slug %}" class="btn btn-primary" style="padding: 0.5rem 1rem;">Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+            {% empty %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: var(--spacing-3xl) 0;">
+                <p style="font-size: 1.2rem; color: var(--gray);">No tour packages found</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const cards = document.querySelectorAll('.card');
+    
+    function filterTours() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const difficulty = difficultyFilter.value;
+        const priceRange = priceFilter.value;
+        
+        cards.forEach(card => {
+            let show = true;
+            
+            if (searchTerm && !card.dataset.title.includes(searchTerm)) {
+                show = false;
+            }
+            
+            if (difficulty && card.dataset.difficulty !== difficulty) {
+                show = false;
+            }
+            
+            if (priceRange) {
+                const price = parseInt(card.dataset.price);
+                if (priceRange === 'budget' && price >= 1000) show = false;
+                if (priceRange === 'mid' && (price < 1000 || price > 3000)) show = false;
+                if (priceRange === 'luxury' && price <= 3000) show = false;
+            }
+            
+            card.style.display = show ? 'block' : 'none';
+        });
+    }
+    
+    searchInput.addEventListener('input', filterTours);
+    difficultyFilter.addEventListener('change', filterTours);
+    priceFilter.addEventListener('change', filterTours);
+</script>
+
+{% endblock %}

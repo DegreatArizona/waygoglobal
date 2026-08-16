@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ destination.name }} - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section style="position: relative; height: 400px; overflow: hidden;">
+    {% if destination.image %}
+        <img src="{{ destination.image.url }}" alt="{{ destination.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+    {% else %}
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%);"></div>
+    {% endif %}
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(11, 61, 145, 0.4);"></div>
+    <div class="container" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+        <h1 style="color: white; font-size: 3rem; margin-bottom: var(--spacing-md);">{{ destination.name }}</h1>
+        <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.9);">{{ destination.country }}</p>
+    </div>
+</section>
+
+<!-- Content -->
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-2xl);">
+            <!-- Main Content -->
+            <div>
+                <h2 style="margin-bottom: var(--spacing-lg);">About {{ destination.name }}</h2>
+                <p style="margin-bottom: var(--spacing-lg); line-height: 1.8; color: var(--gray);">{{ destination.description }}</p>
+                
+                <!-- Key Info -->
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin-bottom: var(--spacing-2xl);">
+                    <h3 style="margin-bottom: var(--spacing-lg);">Essential Information</h3>
+                    <div class="grid-2" style="gap: var(--spacing-lg);">
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: var(--spacing-sm);">Best Time to Visit</p>
+                            <p style="font-weight: 600; font-size: 1.1rem;">{{ destination.best_time_to_visit }}</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: var(--spacing-sm);">Estimated Cost</p>
+                            <p style="font-weight: 600; font-size: 1.1rem; color: var(--secondary);">{{ destination.estimated_cost }}</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: var(--spacing-sm);">Continent</p>
+                            <p style="font-weight: 600; font-size: 1.1rem;">{{ destination.get_continent_display }}</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: var(--spacing-sm);">Visa Requirement</p>
+                            {% if destination.visa_required %}
+                                <p style="font-weight: 600; font-size: 1.1rem; color: var(--danger);">Visa Required</p>
+                            {% else %}
+                                <p style="font-weight: 600; font-size: 1.1rem; color: var(--success);">No Visa Needed</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div>
+                <div style="background-color: var(--light-gray); padding: var(--spacing-xl); border-radius: var(--radius-lg); position: sticky; top: 100px;">
+                    <h3 style="margin-bottom: var(--spacing-lg);">Tour Packages</h3>
+                    <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: var(--spacing-lg);">Explore our curated tour packages for {{ destination.name }}</p>
+                    
+                    {% if related_tours %}
+                        <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                            {% for tour in related_tours %}
+                            <div style="background: white; padding: var(--spacing-md); border-radius: var(--radius-md); border: 1px solid #ddd;">
+                                <h5 style="color: var(--primary); margin-bottom: var(--spacing-sm);">{{ tour.title }}</h5>
+                                <p style="font-size: 0.9rem; color: var(--gray); margin-bottom: var(--spacing-sm);">
+                                    <strong>Duration:</strong> {{ tour.duration_days }} days
+                                </p>
+                                <p style="font-size: 1rem; font-weight: 600; color: var(--secondary); margin-bottom: var(--spacing-md);">${{ tour.price }}</p>
+                                <a href="{% url 'tour_detail' tour.slug %}" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.5rem;">View Details</a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p style="color: var(--gray); font-style: italic;">No tour packages available for this destination yet.</p>
+                    {% endif %}
+                    
+                    <div style="margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid #ddd;">
+                        <a href="{% url 'contact' %}" class="btn btn-secondary" style="width: 100%; text-align: center;">Customize Your Trip</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Destinations -->
+<section class="section section-light">
+    <div class="container">
+        <h2 style="margin-bottom: var(--spacing-lg); text-align: center;">Explore More Destinations</h2>
+        <div class="grid-3">
+            {% for dest in related_tours %}
+                <div class="card">
+                    <div style="width: 100%; height: 200px; background-color: #e9ecef;"></div>
+                    <div class="card-body">
+                        <h4>{{ dest.destination.name }}</h4>
+                        <p style="color: var(--gray);">{{ dest.destination.country }}</p>
+                        <a href="{% url 'destination_detail' dest.destination.slug %}" class="btn btn-outline" style="width: 100%; text-align: center; padding: 0.5rem;">Explore</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

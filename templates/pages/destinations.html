@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Destinations - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); color: white; padding: 60px 0;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: var(--spacing-md);">Explore Destinations</h1>
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9);">Discover amazing places around the world</p>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section style="background-color: var(--light-gray); padding: var(--spacing-xl) 0; border-bottom: 1px solid #ddd;">
+    <div class="container">
+        <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap; align-items: center;">
+            <input type="text" id="searchInput" placeholder="Search destinations..." style="flex: 1; min-width: 250px; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md);">
+            <select id="continentFilter" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); min-width: 200px;">
+                <option value="">All Continents</option>
+                <option value="africa">Africa</option>
+                <option value="asia">Asia</option>
+                <option value="europe">Europe</option>
+                <option value="north_america">North America</option>
+                <option value="south_america">South America</option>
+                <option value="oceania">Oceania</option>
+            </select>
+            <select id="visaFilter" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md);">
+                <option value="">All</option>
+                <option value="true">Visa Required</option>
+                <option value="false">No Visa</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- Destinations Grid -->
+<section class="section">
+    <div class="container">
+        <div class="grid-3" id="destinationsGrid">
+            {% for destination in destinations %}
+            <div class="card" data-continent="{{ destination.continent }}" data-visa="{{ destination.visa_required|lower }}" data-name="{{ destination.name|lower }}">
+                {% if destination.image %}
+                    <img src="{{ destination.image.url }}" alt="{{ destination.name }}" style="width: 100%; height: 280px; object-fit: cover;">
+                {% else %}
+                    <div style="width: 100%; height: 280px; background-color: #e9ecef; display: flex; align-items: center; justify-content: center;">
+                        <span style="color: #999; font-size: 3rem;">🌍</span>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h3 style="font-size: 1.5rem; margin-bottom: var(--spacing-sm);">{{ destination.name }}</h3>
+                    <p style="color: var(--gray); margin-bottom: var(--spacing-md); font-size: 0.95rem;">{{ destination.country }}</p>
+                    
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">
+                            <strong>Best Time:</strong> {{ destination.best_time_to_visit }}
+                        </p>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">
+                            <strong>Est. Cost:</strong> {{ destination.estimated_cost }}
+                        </p>
+                        <div style="display: flex; gap: var(--spacing-md);">
+                            {% if destination.visa_required %}
+                                <span style="background-color: #ffe5e5; color: var(--danger); padding: 0.25rem 0.75rem; border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 600;">VISA REQUIRED</span>
+                            {% else %}
+                                <span style="background-color: #e5f5e5; color: var(--success); padding: 0.25rem 0.75rem; border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 600;">NO VISA</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <p style="color: var(--gray); margin-bottom: var(--spacing-lg); font-size: 0.95rem; line-height: 1.6;">{{ destination.description|truncatewords:20 }}</p>
+                    
+                    <a href="{% url 'destination_detail' destination.slug %}" class="btn btn-primary" style="width: 100%; text-align: center;">Learn More</a>
+                </div>
+            </div>
+            {% empty %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: var(--spacing-3xl) 0;">
+                <p style="font-size: 1.2rem; color: var(--gray);">No destinations found</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const continentFilter = document.getElementById('continentFilter');
+    const visaFilter = document.getElementById('visaFilter');
+    const cards = document.querySelectorAll('.card');
+    
+    function filterDestinations() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const continent = continentFilter.value;
+        const visa = visaFilter.value;
+        
+        cards.forEach(card => {
+            let show = true;
+            
+            if (searchTerm && !card.dataset.name.includes(searchTerm)) {
+                show = false;
+            }
+            
+            if (continent && card.dataset.continent !== continent) {
+                show = false;
+            }
+            
+            if (visa && card.dataset.visa !== visa) {
+                show = false;
+            }
+            
+            card.style.display = show ? 'block' : 'none';
+        });
+    }
+    
+    searchInput.addEventListener('input', filterDestinations);
+    continentFilter.addEventListener('change', filterDestinations);
+    visaFilter.addEventListener('change', filterDestinations);
+</script>
+
+{% endblock %}

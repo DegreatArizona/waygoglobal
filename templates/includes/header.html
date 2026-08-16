@@ -1,0 +1,126 @@
+{% load static %}
+
+<header style="background-color: white; box-shadow: var(--shadow-md); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--secondary);">
+    <nav class="container flex-between" style="padding: var(--spacing-md) var(--spacing-lg);">
+        <!-- Logo -->
+        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;">
+                <img src="{{site.logo.url}}" alt="WayGo Logo" style="width: 100%; height: 100%; border-radius: 50%;">
+            </div>
+            <a href="{% url 'home' %}" style="font-size: 1.3rem; font-weight: 700; color: var(--primary); text-decoration: none; display: none;">
+                {{site.name}}
+            </a>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <div class="desktop-nav" style="display: flex; gap: var(--spacing-xl); align-items: center; flex: 1; justify-content: center; margin: 0 var(--spacing-xl);">
+            <a href="{% url 'home' %}" style="color: var(--dark-gray); text-decoration: none; transition: color 0.3s; font-weight: 500;">Home</a>
+            <a href="{% url 'destinations' %}" style="color: var(--dark-gray); text-decoration: none; transition: color 0.3s; font-weight: 500;">Destinations</a>
+            
+            <!-- Services Dropdown -->
+            <div style="position: relative; display: inline-block;">
+                <button style="background: none; border: none; cursor: pointer; color: var(--dark-gray); font-size: 1rem; font-weight: 500;">
+                    Services ▼
+                </button>
+                <div style="position: absolute; background: white; box-shadow: var(--shadow-lg); border-radius: var(--radius-md); min-width: 220px; display: none; top: 100%; left: 0;" class="dropdown-menu">
+                    <a href="{% url 'tours' %}" style="display: block; padding: 0.75rem 1rem; color: var(--dark-gray); text-decoration: none; transition: background 0.3s; border-bottom: 1px solid #f0f0f0;">Tour Packages</a>
+                    <a href="{% url 'visa_services' %}" style="display: block; padding: 0.75rem 1rem; color: var(--dark-gray); text-decoration: none; transition: background 0.3s; border-bottom: 1px solid #f0f0f0;">Visa Services</a>
+                    <a href="{% url 'flight_booking' %}" style="display: block; padding: 0.75rem 1rem; color: var(--dark-gray); text-decoration: none; transition: background 0.3s; border-bottom: 1px solid #f0f0f0;">Flight Booking</a>
+                    <a href="{% url 'hotel_booking' %}" style="display: block; padding: 0.75rem 1rem; color: var(--dark-gray); text-decoration: none; transition: background 0.3s;">Hotel Booking</a>
+                </div>
+            </div>
+            
+            <a href="{% url 'blog' %}" style="color: var(--dark-gray); text-decoration: none; transition: color 0.3s; font-weight: 500;">Blog</a>
+            <a href="{% url 'contact' %}" style="color: var(--dark-gray); text-decoration: none; transition: color 0.3s; font-weight: 500;">Contact</a>
+        </div>
+        
+        <!-- Auth Section -->
+        <div class="desktop-auth" style="display: flex; gap: var(--spacing-md); align-items: center;">
+            {% if user.is_authenticated %}
+                <span style="color: var(--gray); font-size: 0.9rem;">{{ user.first_name|default:user.username }}</span>
+                <a href="{% url 'dashboard' %}" class="btn btn-primary" style="padding: 0.6rem 1rem; font-size: 0.85rem;">Dashboard</a>
+                <a href="{% url 'logout' %}" style="color: var(--danger); text-decoration: none; font-weight: 500;">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="color: var(--accent); text-decoration: none; font-weight: 600;">Login</a>
+                <a href="{% url 'register' %}" class="btn btn-primary" style="padding: 0.6rem 1rem; font-size: 0.85rem;">Sign Up</a>
+            {% endif %}
+        </div>
+        
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileToggle" class="mobile-toggle" style="display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary);">
+            ☰
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+        <div style="padding: var(--spacing-lg);">
+            <a href="{% url 'home' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Home</a>
+            <a href="{% url 'destinations' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Destinations</a>
+            <a href="{% url 'tours' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Tour Packages</a>
+            <a href="{% url 'visa_services' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Visa Services</a>
+            <a href="{% url 'flight_booking' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Flight Booking</a>
+            <a href="{% url 'hotel_booking' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Hotel Booking</a>
+            <a href="{% url 'blog' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Blog</a>
+            <a href="{% url 'contact' %}" style="display: block; padding: 0.75rem 0; color: var(--dark-gray); text-decoration: none; border-bottom: 1px solid #f0f0f0;">Contact</a>
+            <div style="padding-top: var(--spacing-lg);">
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'login' %}" class="btn btn-primary" style="width: 100%; text-align: center; display: block; margin-bottom: 0.5rem;">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-secondary" style="width: 100%; text-align: center; display: block;">Sign Up</a>
+                {% else %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary" style="width: 100%; text-align: center; display: block; margin-bottom: 0.5rem;">Dashboard</a>
+                    <a href="{% url 'logout' %}" class="btn btn-outline" style="width: 100%; text-align: center; display: block; color: var(--danger);">Logout</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+    .dropdown-menu:hover,
+    [style*="position: relative"]:hover .dropdown-menu {
+        display: block !important;
+    }
+    
+    .dropdown-menu a:hover {
+        background-color: var(--light-gray);
+    }
+    
+    @media (max-width: 768px) {
+        .desktop-nav,
+        .desktop-auth {
+            display: none !important;
+        }
+        
+        .mobile-toggle {
+            display: block !important;
+        }
+    }
+
+    .mobile-menu{
+    background:#fff;
+    border-top:1px solid #f0f0f0;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease;
+    }
+
+    .mobile-menu.open{
+        max-height:1000px;
+    }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("mobileToggle");
+    const menu = document.getElementById("mobileMenu");
+
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", function () {
+        menu.classList.toggle("open");
+    });
+
+});
+</script>

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Flight Booking Request - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); color: white; padding: 60px 0;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: var(--spacing-md);">Book Your Flight</h1>
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9);">Request a customized flight booking</p>
+    </div>
+</section>
+
+<!-- Form Section -->
+<section class="section">
+    <div class="container">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <form method="POST" style="background-color: var(--light-gray); padding: var(--spacing-2xl); border-radius: var(--radius-lg);">
+                {% csrf_token %}
+                
+                <!-- Trip Type -->
+                <div style="margin-bottom: var(--spacing-lg);">
+                    <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Trip Type *</label>
+                    <select name="trip_type" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                        <option value="">Select trip type</option>
+                        <option value="round_trip">Round Trip</option>
+                        <option value="one_way">One Way</option>
+                        <option value="multi_city">Multi-City</option>
+                    </select>
+                </div>
+                
+                <!-- From & To -->
+                <div class="grid-2" style="gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">From *</label>
+                        <input type="text" name="from_location" placeholder="Departure city" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">To *</label>
+                        <input type="text" name="to_location" placeholder="Arrival city" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                </div>
+                
+                <!-- Dates -->
+                <div class="grid-2" style="gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Departure Date *</label>
+                        <input type="date" name="departure_date" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Return Date</label>
+                        <input type="date" name="return_date" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                </div>
+                
+                <!-- Passengers & Cabin -->
+                <div class="grid-2" style="gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Number of Passengers *</label>
+                        <input type="number" name="passengers" min="1" max="9" value="1" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Cabin Class *</label>
+                        <select name="cabin" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                            <option value="economy">Economy</option>
+                            <option value="business">Business</option>
+                            <option value="first">First Class</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Special Requests -->
+                <div style="margin-bottom: var(--spacing-lg);">
+                    <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Special Requests</label>
+                    <textarea name="special_requests" placeholder="Any special needs or preferences?" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem; font-family: inherit;"></textarea>
+                </div>
+                
+                <!-- Contact Info -->
+                <h3 style="margin-bottom: var(--spacing-lg); margin-top: var(--spacing-2xl);">Your Information</h3>
+                
+                <div class="grid-2" style="gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Email *</label>
+                        <input type="email" name="email" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: 600; margin-bottom: var(--spacing-sm);">Phone *</label>
+                        <input type="tel" name="phone" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary btn-lg" style="width: 100%; text-align: center; margin-top: var(--spacing-xl);">Submit Request</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo Gallery - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); color: white; padding: 60px 0;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: var(--spacing-md);">Photo Gallery</h1>
+        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9);">Explore stunning photos from our travelers</p>
+    </div>
+</section>
+
+<!-- Category Filter -->
+<section style="background-color: var(--light-gray); padding: var(--spacing-lg) 0; border-bottom: 1px solid #ddd;">
+    <div class="container">
+        <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+            <button class="gallery-filter-btn" data-category="all" style="padding: 0.5rem 1rem; background-color: var(--primary); color: white; border: none; border-radius: var(--radius-md); cursor: pointer; font-weight: 500;">All</button>
+            <button class="gallery-filter-btn" data-category="beaches" style="padding: 0.5rem 1rem; background-color: white; color: var(--dark-gray); border: 1px solid #ddd; border-radius: var(--radius-md); cursor: pointer;">Beaches</button>
+            <button class="gallery-filter-btn" data-category="mountains" style="padding: 0.5rem 1rem; background-color: white; color: var(--dark-gray); border: 1px solid #ddd; border-radius: var(--radius-md); cursor: pointer;">Mountains</button>
+            <button class="gallery-filter-btn" data-category="cities" style="padding: 0.5rem 1rem; background-color: white; color: var(--dark-gray); border: 1px solid #ddd; border-radius: var(--radius-md); cursor: pointer;">Cities</button>
+            <button class="gallery-filter-btn" data-category="culture" style="padding: 0.5rem 1rem; background-color: white; color: var(--dark-gray); border: 1px solid #ddd; border-radius: var(--radius-md); cursor: pointer;">Culture</button>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Grid -->
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--spacing-lg);" id="galleryGrid">
+            <!-- Photo 1 -->
+            <div class="gallery-item" data-category="beaches" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-lg);">
+                <div style="background-color: #e9ecef; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;">
+                    🏖️
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0); hover: rgba(0, 0, 0, 0.4); transition: all 0.3s ease;"></div>
+                </div>
+                <p style="padding: var(--spacing-md); color: var(--gray);">Tropical Beach Paradise</p>
+            </div>
+            
+            <!-- Photo 2 -->
+            <div class="gallery-item" data-category="mountains" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-lg);">
+                <div style="background-color: #e9ecef; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;">
+                    ⛰️
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0); hover: rgba(0, 0, 0, 0.4); transition: all 0.3s ease;"></div>
+                </div>
+                <p style="padding: var(--spacing-md); color: var(--gray);">Majestic Mountain Range</p>
+            </div>
+            
+            <!-- Photo 3 -->
+            <div class="gallery-item" data-category="cities" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-lg);">
+                <div style="background-color: #e9ecef; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;">
+                    🏙️
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0); hover: rgba(0, 0, 0, 0.4); transition: all 0.3s ease;"></div>
+                </div>
+                <p style="padding: var(--spacing-md); color: var(--gray);">Vibrant City Life</p>
+            </div>
+            
+            <!-- Photo 4 -->
+            <div class="gallery-item" data-category="beaches" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-lg);">
+                <div style="background-color: #e9ecef; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;">
+                    🌊
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0); hover: rgba(0, 0, 0, 0.4); transition: all 0.3s ease;"></div>
+                </div>
+                <p style="padding: var(--spacing-md); color: var(--gray);">Tropical Waves</p>
+            </div>
+            
+            <!-- Photo 5 -->
+            <div class="gallery-item" data-category="culture" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-lg);">
+                <div style="background-color: #e9ecef; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;">
+                    🏛️
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0); hover: rgba(0, 0, 0, 0.4); transition: all 0.3s ease;"></div>
+                </div>
+                <p style="padding: var(--spacing-md); color: var(--gray);">Ancient Architecture</p>
+            </div>
+            
+            <!-- Photo 6 -->
+            <div class="gallery-item" data-category="mountains" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-lg);">
+                <div style="background-color: #e9ecef; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative;">
+                    🗻
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0); hover: rgba(0, 0, 0, 0.4); transition: all 0.3s ease;"></div>
+                </div>
+                <p style="padding: var(--spacing-md); color: var(--gray);">Snow-Capped Peaks</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.dataset.category;
+            
+            // Update button styles
+            document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                b.style.backgroundColor = 'white';
+                b.style.color = 'var(--dark-gray)';
+                b.style.border = '1px solid #ddd';
+            });
+            this.style.backgroundColor = 'var(--primary)';
+            this.style.color = 'white';
+            this.style.border = 'none';
+            
+            // Filter gallery items
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

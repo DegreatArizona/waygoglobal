@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Refund Policy - WayGo Travels & Tours{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, #1a5db0 100%); color: white; padding: 60px 0;">
+    <div class="container">
+        <h1 style="color: white;">Refund Policy</h1>
+    </div>
+</section>
+
+<!-- Content -->
+<section class="section">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto; color: var(--dark-gray); line-height: 1.8;">
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Our Refund Policy</h2>
+            <p>At WayGo Global Limited, we are committed to ensuring customer satisfaction. If you are not fully satisfied with your booking, we offer refunds under the following conditions:</p>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Cancellation Timeline</h2>
+            <div style="background-color: var(--light-gray); padding: var(--spacing-lg); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
+                <h4 style="color: var(--primary); margin-bottom: var(--spacing-lg);">Full Refund (100%)</h4>
+                <p style="margin-bottom: var(--spacing-lg);"><strong>Cancellation 30+ days before departure:</strong> Eligible for a full 100% refund</p>
+                
+                <h4 style="color: var(--primary); margin-bottom: var(--spacing-lg); margin-top: var(--spacing-lg);">Partial Refund (50%)</h4>
+                <p style="margin-bottom: var(--spacing-lg);"><strong>Cancellation 15-29 days before departure:</strong> Eligible for a 50% refund</p>
+                
+                <h4 style="color: var(--primary); margin-bottom: var(--spacing-lg); margin-top: var(--spacing-lg);">No Refund</h4>
+                <p><strong>Cancellation less than 15 days before departure:</strong> No refund will be issued</p>
+            </div>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">How to Request a Refund</h2>
+            <ol style="margin-left: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                <li style="margin-bottom: var(--spacing-sm);">Contact our support team at support@{{site.site_domain}}</li>
+                <li style="margin-bottom: var(--spacing-sm);">Provide your booking reference number</li>
+                <li style="margin-bottom: var(--spacing-sm);">Specify the reason for cancellation</li>
+                <li style="margin-bottom: var(--spacing-sm);">We will process your request within 5-7 business days</li>
+            </ol>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Refund Processing</h2>
+            <p>Approved refunds will be processed to the original payment method within 7-14 business days. Please note that your bank may take an additional 2-5 business days to reflect the refund in your account.</p>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Special Circumstances</h2>
+            <p>We understand that sometimes travel plans change due to unforeseen circumstances. In cases of:</p>
+            <ul style="margin-left: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                <li style="margin-bottom: var(--spacing-sm);">Medical emergencies</li>
+                <li style="margin-bottom: var(--spacing-sm);">Natural disasters or travel restrictions</li>
+                <li style="margin-bottom: var(--spacing-sm);">Government travel advisories</li>
+            </ul>
+            <p>We may consider exceptions to this policy. Please contact our support team to discuss your situation.</p>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Non-Refundable Items</h2>
+            <p>Please note that certain items may be non-refundable:</p>
+            <ul style="margin-left: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                <li style="margin-bottom: var(--spacing-sm);">Visa processing fees (partially or fully used)</li>
+                <li style="margin-bottom: var(--spacing-sm);">Travel insurance premiums</li>
+                <li style="margin-bottom: var(--spacing-sm);">Services already rendered</li>
+            </ul>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Modifications vs. Cancellations</h2>
+            <p>If you wish to modify your booking rather than cancel, we will do our best to accommodate your request. Modifications may be subject to additional charges or price adjustments depending on availability and market conditions.</p>
+            
+            <h2 style="margin-top: var(--spacing-2xl); margin-bottom: var(--spacing-lg);">Contact Us</h2>
+            <p>For any questions about our refund policy, please contact:</p>
+            <p>
+                <strong>Email:</strong> <a href="mailto:support@{{site.site_domain}}" style="color: var(--accent);">support@{{site.site_domain}}</a><br>
+                <strong>Phone:</strong> +1 (555) 123-4567<br>
+                <strong>Hours:</strong> Monday - Friday, 9AM - 6PM EST
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
