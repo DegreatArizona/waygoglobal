@@ -1,4 +1,5 @@
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 
 class SiteSettings(models.Model):
@@ -10,7 +11,7 @@ class SiteSettings(models.Model):
     site_url = models.URLField(default="https://waygoglobal.com")
     email = models.EmailField()
     phone = models.CharField(max_length=20, help_text="Include country code, e.g., +234 for Nigeria")
-    logo = models.ImageField(upload_to='site_settings/', blank=True, null=True)
+    logo = CloudinaryField('Logo', blank=True, null=True)
     whatsapp = models.CharField(max_length=20, blank=True, null=True, help_text="Include country code, e.g., +234 for Nigeria")
     address = models.TextField()
     description = models.TextField()
@@ -47,7 +48,7 @@ class Destination(models.Model):
     country = models.CharField(max_length=255)
     continent = models.CharField(max_length=50, choices=CONTINENT_CHOICES)
     description = models.TextField()
-    image = models.ImageField(upload_to='destinations/')
+    image = CloudinaryField('Destination Image', blank=True, null=True)
     best_time_to_visit = models.CharField(max_length=255)
     visa_required = models.BooleanField(default=False)
     estimated_cost = models.CharField(max_length=255, help_text="e.g., $1,500 - $3,000")
@@ -66,7 +67,7 @@ class Destination(models.Model):
 class Partner(models.Model):
     """Travel partner/airline/hotel partner"""
     name = models.CharField(max_length=255)
-    logo = models.ImageField(upload_to='partners/')
+    logo = CloudinaryField('Partner Logo', blank=True, null=True)
     website = models.URLField(blank=True, null=True)
     category = models.CharField(
         max_length=50,
@@ -92,7 +93,7 @@ class Testimonial(models.Model):
     """Customer testimonials"""
     name = models.CharField(max_length=255)
     email = models.EmailField()
-    image = models.ImageField(upload_to='testimonials/', blank=True, null=True)
+    image = CloudinaryField('Testimonial Image', blank=True, null=True)
     destination = models.CharField(max_length=255)
     message = models.TextField()
     rating = models.IntegerField(choices=[(i, i) for i in range(1, 6)])

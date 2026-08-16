@@ -1,4 +1,5 @@
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 
 class BlogCategory(models.Model):
@@ -21,7 +22,7 @@ class BlogPost(models.Model):
     slug = models.SlugField(unique=True)
     author = models.ForeignKey('accounts.UserProfile', on_delete=models.SET_NULL, null=True)
     category = models.ForeignKey(BlogCategory, on_delete=models.SET_NULL, null=True, related_name='posts')
-    featured_image = models.ImageField(upload_to='blog/')
+    featured_image = CloudinaryField('Featured Image', blank=True, null=True)
     content = models.TextField()
     excerpt = models.CharField(max_length=500)
     is_featured = models.BooleanField(default=False)
