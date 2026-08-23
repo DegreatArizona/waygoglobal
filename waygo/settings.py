@@ -27,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('DJKEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG')
+DEBUG = False
 
 ALLOWED_HOSTS = ['www.waygoglobal.com', 'waygoglobal.com', 'localhost', '127.0.0.1', 'waygoglobal.vercel.app', 'waygoglobal-q5sjjv9w1-degreatarizonagmailcoms-projects.vercel.app']
 
