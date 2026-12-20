@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}{% if slug == 'privacy' %}Privacy
+Policy{% else %}Terms of Service{% endif %} – {{ SET.brand_name }}{% endblock %}
+{% block content %}
+<section class="phero g1">
+  <div class="wrap">
+    <h1>
+      {% if slug == 'privacy' %}Privacy Policy{% else %}Terms of Service{% endif %}
+    </h1>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow article">{{ text|linebreaks }}</div>
+</section>
+{% endblock %}

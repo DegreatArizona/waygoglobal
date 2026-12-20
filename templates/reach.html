@@ -1,0 +1,57 @@
+{% extends 'base.html' %}{% block title %}Global Reach – WayGo Global{% endblock %}
+{% block content %}
+<section class="phero g1">
+  <div class="wrap">
+    <h1>Our Global Reach</h1>
+    <p class="lead">
+      Based in Nigeria, with an international outlook connecting customers and
+      businesses worldwide.
+    </p>
+  </div>
+</section>
+<section class="sec dark">
+  <div class="wrap">
+    <svg class="map reveal" viewBox="0 0 800 380">
+      <g class="arcs">
+        <path d="M400 230 Q380 120 250 90" />
+        <path d="M400 230 Q480 100 440 70" />
+        <path d="M400 230 Q520 140 560 130" />
+        <path d="M400 230 Q560 120 640 150" />
+        <path d="M400 230 Q300 260 170 160" />
+        <path d="M400 230 Q460 300 520 290" />
+      </g>
+      <g class="nodes">
+        <circle class="home" cx="400" cy="230" r="9" />
+        <circle cx="250" cy="90" r="6" />
+        <circle cx="440" cy="70" r="6" />
+        <circle cx="560" cy="130" r="6" />
+        <circle cx="640" cy="150" r="6" />
+        <circle cx="170" cy="160" r="6" />
+        <circle cx="520" cy="290" r="6" />
+      </g>
+      <g class="lbl">
+        <text x="400" y="255" text-anchor="middle">NIGERIA</text>
+        <text x="250" y="76" text-anchor="middle">Europe</text>
+        <text x="440" y="56" text-anchor="middle">UK</text>
+        <text x="560" y="116" text-anchor="middle">Middle East</text>
+        <text x="640" y="136" text-anchor="middle">Asia</text>
+        <text x="170" y="146" text-anchor="middle">N. America</text>
+        <text x="520" y="312" text-anchor="middle">Africa</text>
+      </g>
+    </svg>
+    <p class="note">
+      Stylised network illustration, not a map of offices or branches.
+    </p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap cards">
+    {% for r in regions %}
+    <div class="card g{{ forloop.counter }} reveal">
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

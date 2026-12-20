@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}About – WayGo Global{% endblock %}{% block content %}
+<section class="phero g1"><div class="wrap"><h1>About WayGo Global</h1><p class="lead">{{ SET.about_intro }}</p></div></section>
+<section class="sec"><div class="wrap cards"><div class="card g2 reveal"><h3>Our Vision</h3><p>{{ SET.vision }}</p></div>
+<div class="card g3 reveal"><h3>Our Mission</h3><p>{{ SET.mission }}</p></div>
+<div class="card g4 reveal"><h3>Our Values</h3><ul class="vals">{% for v in SET.value_list %}<li>{{ v }}</li>{% endfor %}</ul></div></div>
+<p class="note">{{ SET.company_name|upper }} · RC No. {{ SET.registration_number|default:'[to be added]' }} · “{{ SET.slogan }}”</p></div></section>{% endblock %}

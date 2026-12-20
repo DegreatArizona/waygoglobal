@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block title %}{% if page == 'contact' %}Contact
+{% else %}Enquiry{% endif %} – WayGo Global{% endblock %}{% block content %}
+<section class="phero g2">
+  <div class="wrap">
+    <h1>
+      {% if page == 'contact' %}Contact Us{% else %}Make an Enquiry{% endif %}
+    </h1>
+    <p class="lead">Tell us what you need and we will get back to you.</p>
+    <a class="btn gold" href="https://wa.me/{{ WA }}">WhatsApp {{ PHONE }}</a>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    {% if sent %}
+    <div class="ok">
+      Thank you! Your enquiry has been sent. For a faster reply,
+      <a href="https://wa.me/{{ WA }}">message us on WhatsApp</a>.
+    </div>
+    {% endif %}
+    <form method="post" class="form">
+      {% csrf_token %}{{ form.website }} {% for f in form.visible_fields %}<label
+        >{{ f.label }}{{ f }}{% if f.errors %}<small>{{ f.errors.0 }}</small>
+        {% endif %}</label
+      >{% endfor %} <button class="btn gold" type="submit">Send Enquiry</button>
+    </form>
+    <p class="note">Office address: [to be added] · Email: [to be added]</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Services – WayGo Global{% endblock %}
+{% block content %}
+<section class="phero g1">
+  <div class="wrap">
+    <h1>Our Services</h1>
+    <p class="lead">
+      Trade, logistics, visas, travel and global business under one roof.
+    </p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap cards">
+    {% for s in services %}<a
+      class="card {{ s.grad }}"
+      href="{% url 'detail' s.slug %}"
+      ><span class="ico">{{ s.icon }}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.intro|truncatewords:25 }}</p>
+      <em>Details →</em></a
+    >{% endfor %}
+  </div>
+</section>
+{% endblock %}

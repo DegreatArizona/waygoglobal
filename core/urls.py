@@ -1,16 +1,18 @@
 from django.urls import path
+from django.contrib.sitemaps.views import sitemap
 from . import views
-
+from .sitemaps import sitemaps
+handler404 = "core.views.nf"
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('destinations/', views.destinations, name='destinations'),
-    path('destination/<slug:slug>/', views.destination_detail, name='destination_detail'),
-    path('about/', views.about, name='about'),
-    path('contact/', views.contact, name='contact'),
-    path('services/', views.services, name='services'),
-    path('travel-insurance/', views.travel_insurance, name='travel_insurance'),
-    path('faq/', views.faq_view, name='faq'),
-    path('privacy/', views.privacy, name='privacy'),
-    path('terms/', views.terms, name='terms'),
-    path('refund/', views.refund, name='refund'),
+ path("", views.home, name="home"), path("about/", views.about, name="about"), path("services/", views.services, name="services"),
+ path("services/<slug:slug>/", views.detail, name="detail"),
+ path("contact/", views.enquiry, {"page": "contact"}, name="contact"), path("enquiry/", views.enquiry, {"page": "enquiry"}, name="enquiry"),
+ path("legal/<slug:slug>/", views.legal, name="legal"),
+ path("products/", views.products, name="products"), path("products/<slug:slug>/", views.product, name="product"),
+ path("blog/", views.blog, name="blog"), path("blog/<slug:slug>/", views.post, name="post"),
+ path("ebooks/", views.ebooks, name="ebooks"), path("faq/", views.faq, name="faq"), path("global-reach/", views.reach, name="reach"),
+ path("partners/", views.partners, name="partners"), path("testimonials/", views.testimonials, name="testimonials"),
+ path("careers/", views.careers, name="careers"), path("careers/apply/", views.apply, name="apply"), path("careers/<slug:slug>/", views.apply, name="job"),
+ path("subscribe/", views.subscribe, name="subscribe"),
+ path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"), path("robots.txt", views.robots),
 ]

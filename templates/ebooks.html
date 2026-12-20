@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}Ebooks – WayGo Global{% endblock %}
+{% block content %}
+<section class="phero g3">
+  <div class="wrap">
+    <h1>Free Guides &amp; Ebooks</h1>
+    <p class="lead">
+      Helpful resources for traders, travellers and applicants. Request a title
+      and we will send it when available.
+    </p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap cards2">
+    {% for e in ebooks %}
+    <div class="ocard reveal">
+      {% if e.cover_url %}<img class="cover" src="{{ e.cover_url }}" alt="" />
+      {% else %}
+      <div class="cover">📘</div>
+      {% endif %}<span class="tag">{{ e.tag }}</span>
+      <h3 style="margin-top: 12px">{{ e.title }}</h3>
+      <p>{{ e.description }}</p>
+      {% if e.file_url %}<a class="btn gold sm" href="{{ e.file_url }}"
+        >Download</a
+      >{% else %}<a class="btn gold sm" href="{% url 'enquiry' %}?service=ebook"
+        >Request this ebook</a
+      >{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

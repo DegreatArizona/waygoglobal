@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Blog – WayGo Global{% endblock %}
+{%block content %}
+<section class="phero g1">
+  <div class="wrap">
+    <h1>Insights &amp; Guides</h1>
+    <p class="lead">Practical articles on trade, shipping, visas and travel.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap cards2">
+    {% for p in posts %}<a class="ocard reveal" href="{% url 'post' p.slug %}"
+      ><span class="tag">{{ p.tag }}</span>
+      <h3 style="margin-top: 12px">{{ p.title }}</h3>
+      <p>{{ p.summary }}</p>
+      <em>Read article →</em></a
+    >{% endfor %}
+  </div>
+</section>
+{% endblock %}

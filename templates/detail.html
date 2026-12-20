@@ -1,0 +1,93 @@
+{% extends 'base.html' %}{% block title %}{{ s.title }} – WayGo Global
+{%endblock %}{% block desc %}{{ s.tagline }}{% endblock %}{% block content %}
+<section class="phero {{ s.grad }}">
+  <div class="wrap">
+    <span class="ico big">{{ s.icon }}</span>
+    <h1>{{ s.title }}</h1>
+    <p class="lead">{{ s.tagline }}</p>
+    <a class="btn gold" href="{% url 'enquiry' %}?service={{ slug }}"
+      >{{ s.cta_label }}</a
+    >
+    <a
+      class="btn ghost"
+      href="https://wa.me/{{ WA }}?text=Hello%20WayGo%20Global%2C%20I%20am%20interested%20in%20{{ s.title|urlencode }}"
+      >WhatsApp us</a
+    >
+  </div>
+</section>
+<nav class="subnav">
+  <div class="wrap">
+    <a href="#offer">What we offer</a><a href="#who">Who it's for</a
+    ><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    {% for k,t in NAV %}{% if k != slug %}<a class="oth" href="{% url 'detail' k %}">{{ t }}</a>
+    {% endif %}{% endfor %}
+  </div>
+</nav>
+<section class="sec">
+  <div class="wrap">
+    <p class="intro reveal">{{ s.intro }}</p>
+    <h2 id="offer">What we offer</h2>
+    <div class="cards2">
+      {% for o in s.offers %}
+      <div class="ocard reveal">
+        <i>{{ forloop.counter }}</i>
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% if s.tags %}
+    <h2>{{ s.tags_title }}</h2>
+    <div class="tags">
+      {% for e in s.tags %}<a
+        class="tag reveal"
+        href="{% url 'enquiry' %}?service={{ slug }}"
+        >{{ e.title }}</a
+      >{% endfor %}
+    </div>
+    {% endif %} {% if s.note %}
+    <p class="disclaimer">{{ s.note }}</p>
+    {% endif %}
+  </div>
+</section>
+<section class="sec tint">
+  <div class="wrap split">
+    <div>
+      <h2 id="who">Who it's for</h2>
+      <ul class="ticks">
+        {% for a in s.audience %}
+        <li class="reveal">{{ a.title }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 id="how">How it works</h2>
+      <ol class="tl">
+        {% for st in s.steps %}
+        <li class="reveal"><i>{{ forloop.counter }}</i>{{ st.title }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2 id="faq">Frequently asked questions</h2>
+    {% for f in s.faqs %}
+    <details class="reveal">
+      <summary>{{ f.title }}</summary>
+      <p>{{ f.description }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Let's talk about your {{ s.title|truncatewords:2 }} needs</h2>
+    <a class="btn gold" href="{% url 'enquiry' %}?service={{ slug }}"
+      >{{ s.cta_label }}</a
+    >
+    <a class="btn ghost" href="https://wa.me/{{ WA }}">Chat on WhatsApp</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% block title %}Partners – {{ SET.brand_name }}
+{% endblock %}{% block content %}
+<section class="phero g2">
+  <div class="wrap">
+    <h1>Our Partners</h1>
+    <p class="lead">
+      The suppliers, carriers and service providers we work with.
+    </p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {% if partners %}
+    <div class="cards2">
+      {% for p in partners %}
+      <div class="ocard reveal">
+        {% if p.logo_url %}<img
+          class="plogo"
+          src="{{ p.logo_url }}"
+          alt="{{ p.name }}"
+        />{% endif %}
+        <h3>{{ p.name }}</h3>
+        {% if p.category %}<span class="tag">{{ p.category }}</span>{% endif %}
+        <p>{{ p.description }}</p>
+        {% if p.website %}<a
+          href="{{ p.website }}"
+          rel="noopener"
+          target="_blank"
+          ><em>Visit website →</em></a
+        >{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="intro">
+      We are building our partner network. Interested in working with us?
+    </p>
+    {% endif %}
+    <p style="margin-top: 30px">
+      <a class="btn gold" href="{% url 'enquiry' %}?service=business"
+        >Become a Partner</a
+      >
+    </p>
+  </div>
+</section>
+{% endblock %}

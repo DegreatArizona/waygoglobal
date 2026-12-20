@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% block title %}Testimonials – {{ SET.brand_name }}
+{% endblock %}{% block content %}
+<section class="phero g4">
+  <div class="wrap">
+    <h1>Client Testimonials</h1>
+    <p class="lead">What our clients say about working with us.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {% if items %}
+    <div class="cards2">
+      {% for t in items %}
+      <div class="ocard reveal">
+        <p class="stars">{{ t.stars }}</p>
+        <p>“{{ t.quote }}”</p>
+        <h3 style="margin-top: 12px; font-size: 16px">{{ t.name }}</h3>
+        <small
+          >{{ t.role }} {% if t.country %}· {{ t.country }}{% endif %}</small
+        >
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="intro">
+      No testimonials yet. Be the first to share your experience!
+    </p>
+    {% endif %}
+    <div class="narrow" style="margin: 50px auto 0">
+      <h2>Share your experience</h2>
+      {% if sent %}
+      <div class="ok">
+        Thank you! Your testimonial will appear once approved.
+      </div>
+      {% endif %}
+      <form method="post" class="form">
+        {% csrf_token %}{{ form.website }}{% for f in form.visible_fields
+        %}<label
+          >{{ f.label }}{{ f }}{% if f.errors %}<small>{{ f.errors.0 }}</small
+          >{% endif %}</label
+        >{% endfor %}<button class="btn gold">Submit</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

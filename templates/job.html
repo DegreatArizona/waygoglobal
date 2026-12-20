@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% block title %}{% if job %}{{ job.title }}{% else %}
+General application{% endif %} – {{ SET.brand_name }}{% endblock %}
+{% block content %}
+<section class="phero g3">
+  <div class="wrap">
+    <h1>{% if job %}{{ job.title }}{% else %}General Application{% endif %}</h1>
+    {% if job %}
+    <p class="lead">
+      {{ job.department }} · {{ job.location }} · {{ job.job_type }}
+      {% if job.closing_date %} · Closes {{ job.closing_date }}{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    {% if job %}
+    <div class="article">{{ job.description|linebreaks }}</div>
+    {% if job.req_list %}
+    <h2>Requirements</h2>
+    <ul class="ticks">
+      {% for r in job.req_list %}
+      <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}{% endif %}
+    <h2 style="margin-top: 40px">Apply</h2>
+    {% if sent %}
+    <div class="ok">Thank you! Your application has been received.</div>
+    {% endif %}
+    <form method="post" class="form">
+      {% csrf_token %}{{ form.website }}{% for f in form.visible_fields %}<label
+        >{{ f.label }}{{ f }}{% if f.errors %}<small>{{ f.errors.0 }}</small>
+        {% endif %}</label
+      >{% endfor %}<button class="btn gold">Submit application</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

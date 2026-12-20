@@ -1,0 +1,46 @@
+{% extends 'base.html' %}{% block title %}{{ p.name }} – WayGo Global
+{% endblock %}{% block desc %}{{ p.desc }}{% endblock %}{% block content %}
+<section class="phero g5">
+  <div class="wrap">
+    {% if p.image_url %}<img
+      class="pimg"
+      src="{{ p.image_url }}"
+      alt="{{ p.name }}"
+    />{% else %}<span class="ico big">{{ p.icon }}</span>{% endif %}
+    <h1>{{ p.name }}</h1>
+    <p class="lead">{{ p.desc }}</p>
+    <a
+      class="btn gold"
+      href="{% url 'enquiry' %}?service=trade&product={{ p.slug }}"
+      >Request a Quote</a
+    >
+    <a
+      class="btn ghost"
+      href="https://wa.me/{{ WA }}?text=Hello%20WayGo%2C%20I%20am%20interested%20in%20{{ p.name|urlencode }}"
+      >WhatsApp us</a
+    >
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>Overview</h2>
+    <ul class="ticks">
+      {% for x in p.point_list %}
+      <li>{{ x }}</li>
+      {% endfor %}
+    </ul>
+    <p class="disclaimer">{{ p.specs }}</p>
+  </div>
+</section>
+<section class="sec tint">
+  <div class="wrap">
+    <h2>More products</h2>
+    <div class="cards2">
+      {% for o in others %}<a class="ocard" href="{% url 'product' o.slug %}"
+        ><h3>{{ o.icon }} {{ o.name }}</h3>
+        <p>{{ o.desc }}</p></a
+      >{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

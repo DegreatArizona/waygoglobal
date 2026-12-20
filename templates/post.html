@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block title %}{{ p.title }} – WayGo Global
+{% endblock %}{% block desc %}{{ p.summary }}{% endblock %}{% block content %}
+<section class="phero g1">
+  <div class="wrap narrow">
+    <span class="tag">{{ p.tag }}</span>
+    <h1>{{ p.title }}</h1>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow article">
+    {% for para in p.paragraphs %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    <p class="disclaimer">
+      General information only, not legal or professional advice. Always confirm
+      requirements with official sources.
+    </p>
+    <a class="btn gold" href="{% url 'enquiry' %}">Make an Enquiry</a>
+  </div>
+</section>
+<section class="sec tint">
+  <div class="wrap">
+    <h2>More articles</h2>
+    <div class="cards2">
+      {% for o in others %}<a class="ocard" href="{% url 'post' o.slug %}"
+        ><h3>{{ o.title }}</h3>
+        <p>{{ o.summary }}</p></a
+      >{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

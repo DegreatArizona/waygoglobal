@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}Careers – {{ SET.brand_name }}
+{%endblock %}{% block content %}
+<section class="phero g3">
+  <div class="wrap">
+    <h1>Careers</h1>
+    <p class="lead">
+      Join us in connecting people and businesses across borders.
+    </p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>Open positions</h2>
+    {% for j in jobs %}<a class="job reveal" href="{% url 'job' j.slug %}"
+      ><div>
+        <h3>{{ j.title }}</h3>
+        <small>{{ j.department }} · {{ j.location }} · {{ j.job_type }}</small>
+      </div>
+      <em>View &amp; apply →</em></a
+    >{% empty %}
+    <p>There are no open positions right now.</p>
+    {% endfor %}
+    <p style="margin-top: 30px">
+      Don't see a fit?
+      <a class="btn gold sm" href="{% url 'apply' %}"
+        >Send a general application</a
+      >
+    </p>
+  </div>
+</section>
+{% endblock %}

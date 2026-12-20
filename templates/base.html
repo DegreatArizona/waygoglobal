@@ -1,69 +1,126 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WayGo Travels & Tours - Your Way to the World">
-    <meta name="theme-color" content="#0B3D91">
-    <meta name="author" content="DegreatArizona">
-    <meta name="robots" content="index, follow">
-    <link rel="icon" href="{{site.logo.url}}" type="image/x-icon">
-    <meta name="google-site-verification" content="your-google-site-verification-code">
-    <meta name="twitter:card" content="{{site.logo.url|default:'summary_large_image'}}">
-    <meta name="twitter:title" content="{% block twitter_title %}WayGo Travels & Tours{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}Your Way to the World{% endblock %}">
-    <meta name="twitter:image" content="{{site.logo.url}}">
-    <meta name="keywords" content="WayGo, Travels, Tours, Travel Agency, Tour Packages, Visa Services, Flight Booking, Hotel Booking">
-    <title>{% block title %}WayGo Travels & Tours - Your Way to the World{% endblock %}</title>
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="{% block og_title %}WayGo Travels & Tours{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Your Way to the World{% endblock %}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{% block og_url %}https://example.com{% endblock %}">
-    
-    <!-- CSS -->
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    {% block extra_css %}{% endblock %}
-     <!-- FontAwesome for icons -->
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ SET.brand_name }} – {{ SET.slogan }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{{ SET.meta_description }}{% endblock %}">
+<link rel="icon" href="{{ LOGO }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head><body>
+<header class="nav" id="nav"><a class="brand" href="{% url 'home' %}"><img src="{{ LOGO }}" alt="{{ SET.brand_name }} logo"><span>{{ SET.brand_name }}</span></a>
+<button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>
+<nav><a href="{% url 'home' %}">Home</a>
+<div class="dd"><a href="{% url 'about' %}">Company ▾</a><div class="dd-menu"><a href="{% url 'about' %}">About us</a><a href="{% url 'testimonials' %}">Testimonials</a><a href="{% url 'partners' %}">Partners</a><a href="{% url 'careers' %}">Careers</a></div></div>
+<div class="dd"><a href="{% url 'services' %}">Services ▾</a><div class="dd-menu">{% for k,t in NAV %}<a href="{% url 'detail' k %}">{{ t }}</a>{% endfor %}</div></div>
+<a href="{% url 'products' %}">Products</a><div class="dd"><a href="{% url 'blog' %}">Resources ▾</a><div class="dd-menu"><a href="{% url 'blog' %}">Blog</a><a href="{% url 'ebooks' %}">Ebooks</a><a href="{% url 'faq' %}">FAQ</a><a href="{% url 'reach' %}">Global Reach</a></div></div>
+<a href="{% url 'contact' %}">Contact</a><a class="btn gold sm" href="{% url 'enquiry' %}">Request a Quote</a></nav></header>
+{% if request.GET.subscribed %}<div class="banner">Thanks for subscribing!</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="wrap fgrid"><div><div class="brand light"><img src="{{ LOGO }}" alt=""><span>{{ SET.brand_name }}</span></div><p><b>{{ SET.company_name|upper }}</b><br><i>{{ SET.slogan }}.</i></p>
+<p class="soc">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Header -->
-    {% include 'includes/header.html' %}
-    
-    <!-- Main Content -->
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-    
-    <!-- Footer -->
-    {% include 'includes/footer.html' %}
-    
-    <!-- Back to Top Button -->
-    <div id="backToTop" class="back-to-top" style="position: fixed; bottom: 30px; right: 30px; background-color: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-lg); z-index: 999;">
-        ↑
-    </div>
-    
-    <!-- WhatsApp Button -->
-    <a href="https://wa.me/{{site.whatsapp}}" class="whatsapp-btn" style="position: fixed; bottom: 100px; right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); z-index: 999; font-size: 30px;">
-        ✉
+    {% if SET.instagram %}
+    <a href="{{ SET.instagram }}" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
     </a>
-    
-    <!-- JavaScript -->
-    <script src="{% static 'js/main.js' %}"></script>
-    {% block extra_js %}{% endblock %}
+    {% endif %}
+
+    {% if SET.facebook %}
+    <a href="{{ SET.facebook }}" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
+    {% endif %}
+
+    {% if SET.x_twitter %}
+    <a href="{{ SET.x_twitter }}" aria-label="X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+    {% endif %}
+
+    {% if SET.linkedin %}
+    <a href="{{ SET.linkedin }}" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
+    {% endif %}
+
+    {% if SET.threads %}
+    <a href="{{ SET.threads }}" aria-label="Threads">
+        <i class="fa-brands fa-threads"></i>
+    </a>
+    {% endif %}
+
+    {% if SET.tiktok %}
+    <a href="{{ SET.tiktok }}" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+    {% endif %}
+
+    {% if SET.youtube %}
+    <a href="{{ SET.youtube }}" aria-label="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    {% endif %}
+
+</p>
+<form class="sub" method="post" action="{% url 'subscribe' %}">{% csrf_token %}<input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off"><input type="email" name="email" placeholder="Your email" required><button class="btn gold sm">Subscribe</button></form></div>
+<div><h4>Services</h4>{% for k,t in NAV %}<a href="{% url 'detail' k %}">{{ t }}</a>{% endfor %}<a href="{% url 'products' %}">Products</a></div>
+<div><h4>Quick links</h4><a href="{% url 'about' %}">About us</a><a href="{% url 'blog' %}">Blog</a><a href="{% url 'ebooks' %}">Ebooks</a><a href="{% url 'faq' %}">FAQ</a><a href="{% url 'reach' %}">Global Reach</a><a href="{% url 'testimonials' %}">Testimonials</a><a href="{% url 'partners' %}">Partners</a><a href="{% url 'careers' %}">Careers</a><a href="{% url 'enquiry' %}">Enquiry</a><a href="{% url 'contact' %}">Contact</a><a href="{% url 'legal' 'privacy' %}">Privacy Policy</a><a href="{% url 'legal' 'terms' %}">Terms of Service</a><a href="{% url 'sitemap' %}">Sitemap</a></div>
+<div>
+    <h4>Contact</h4>
+
+    <a href="https://wa.me/{{ WA }}">
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp {{ PHONE }}
+    </a>
+
+    <a href="tel:{{ PHONE }}">
+        <i data-lucide="phone"></i>
+        Call {{ PHONE }}
+    </a>
+
+    <p>
+        {% if SET.email %}
+        <a href="mailto:{{ SET.email }}">
+            <i data-lucide="mail"></i>
+            {{ SET.email }}
+        </a>
+        {% else %}
+        Email: [to be added]
+        {% endif %}
+
+        <br>
+
+        {% if SET.address %}
+        <i data-lucide="map-pin"></i>
+        {{ SET.address }}
+        {% else %}
+        Address: [to be added]
+        {% endif %}
+
+        {% if SET.registration_number %}
+        <br>
+        RC No.: {{ SET.registration_number }}
+        {% endif %}
+    </p>
+</div>
+</div>
+<div class="copy">© {% now 'Y' %} {{ SET.company_name }}. All rights reserved.</div></footer>
+<a class="wa-float" href="https://wa.me/{{ WA }}?text=Hello%20{{ SET.brand_name|urlencode }}%2C%20I%20need%20help%20with..." aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+<script src="{% static 'js/main.js' %}"></script>
+
 </body>
 </html>

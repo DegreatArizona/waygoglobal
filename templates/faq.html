@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}FAQ – WayGo Global{% endblock %}
+{% block content %}
+<section class="phero g2">
+  <div class="wrap"><h1>Frequently Asked Questions</h1></div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    {% for g,qs in faqs %}
+    <h2>{{ g }}</h2>
+    {% for q in qs %}
+    <details>
+      <summary>{{ q.question }}</summary>
+      <p>{{ q.answer }}</p>
+    </details>
+    {% endfor %}{% endfor %}
+    <p style="margin-top: 30px">
+      <a class="btn gold" href="{% url 'contact' %}"
+        >Still have questions? Contact us</a
+      >
+    </p>
+  </div>
+</section>
+{% endblock %}

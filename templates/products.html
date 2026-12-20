@@ -1,0 +1,33 @@
+{% extends 'base.html' %}{% block title %}Products – WayGo Global
+{% endblock %}{% block content %}
+<section class="phero g5">
+  <div class="wrap">
+    <h1>Products We Source</h1>
+    <p class="lead">
+      Nigerian and international products for buyers and sellers worldwide.
+      Don't see yours? Ask us.
+    </p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {% for c in cats %}
+    <h2>{{ c }}</h2>
+    <div class="cards2">
+      {% for p in products %}{% if p.category == c %}<a
+        class="ocard reveal"
+        href="{% url 'product' p.slug %}"
+        ><span class="ico">{{ p.icon }}</span>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.desc }}</p>
+        <em>View &amp; request quote →</em></a
+      >{% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+    <p class="disclaimer">
+      Product availability, specifications and pricing are confirmed in each
+      quotation.
+    </p>
+  </div>
+</section>
+{% endblock %}

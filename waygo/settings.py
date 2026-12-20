@@ -31,7 +31,6 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['www.waygoglobal.com', 'waygoglobal.com', 'localhost', '127.0.0.1', 'waygoglobal.vercel.app', 'waygoglobal-q5sjjv9w1-degreatarizonagmailcoms-projects.vercel.app']
 
-AUTH_USER_MODEL = "accounts.UserProfile"
 
 # Application definition
 
@@ -44,10 +43,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'core',
-    'tours',
-    'accounts',
-    'bookings',
-    'blog',
 ]
 
 MIDDLEWARE = [
@@ -73,7 +68,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'core.context_processors.site_settings',
+                'core.context.company',
             ],
         },
     },
@@ -164,26 +159,34 @@ JAZZMIN_SETTINGS = {
     "site_icon": None,
 }
 
-JAZZMIN_UI_TWEAKS = "auto"
-# JAZZMIN_UI_TWEAKS = {
-#     "theme": "darkly",
-# }
+# JAZZMIN_UI_TWEAKS = "auto"
+JAZZMIN_UI_TWEAKS = {
+    "theme": "darkly",
+}
 
+WHITENOISE_USE_FINDERS = True
+ADMIN_URL = config("ADMIN_URL", "admin/")
+SECURE_CONTENT_TYPE_NOSNIFF = True
+CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE = not DEBUG
 
 #for contact us give your gmail id and password
-# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-EMAIL_BACKEND ='django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_USE_TLS = True
-EMAIL_PORT = 587
-DEFAULT_FROM_EMAIL = 'WayGo Global <waygoglobal@gmail.com>'
-EMAIL_HOST_USER =config('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD=config("EMAIL_HOST_PASSWORD")
-EMAIL_HOST_NAME =config('EMAIL_HOST_NAME')
-# now sign in with your host gmail account in your browser
-# open following link and turn it ON
-# https://myaccount.google.com/lesssecureapps
-# otherwise you will get SMTPAuthenticationError at /contactus
-# this process is required because google blocks apps authentication by default
-EMAIL_RECEIVING_USER = ['arinzeephraim53@gmail.com'] # email on which you will receive messages sent from website
+if DEBUG:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+    ENQUIRY_TO=config('ENQUIRY_TO')
+else:
+    EMAIL_BACKEND ='django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = 'smtp.gmail.com'
+    EMAIL_USE_TLS = True
+    EMAIL_PORT = 587
+    DEFAULT_FROM_EMAIL = 'WayGo Global <waygoglobal@gmail.com>'
+    EMAIL_HOST_USER =config('EMAIL_HOST_USER')
+    EMAIL_HOST_PASSWORD=config("EMAIL_HOST_PASSWORD")
+    EMAIL_HOST_NAME =config('EMAIL_HOST_NAME')
+    ENQUIRY_TO=config('ENQUIRY_TO')
+    # now sign in with your host gmail account in your browser
+    # open following link and turn it ON
+    # https://myaccount.google.com/lesssecureapps
+    # otherwise you will get SMTPAuthenticationError at /contactus
+    # this process is required because google blocks apps authentication by default
+    EMAIL_RECEIVING_USER = ['arinzeephraim53@gmail.com'] # email on which you will receive messages sent from website
 
