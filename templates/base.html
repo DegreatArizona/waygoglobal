@@ -8,6 +8,26 @@
 <link rel="stylesheet" href="{% static 'css/main.css' %}">
 <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+      <script id="script">
+	var s = document.createElement("script")
+	s.src = "https://notixio.com/ent/current/enot.min.js"
+	s.onload = function (sdk) {
+		sdk.startInstall(
+			{
+				"appId": "100bf41986b2808409fdbef745d7844",
+				"loadSettings": true
+			}
+		)
+	}
+	document.head.append(s)
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NGMWC7TD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
     </head><body>
 <header class="nav" id="nav"><a class="brand" href="{% url 'home' %}"><img src="{{ LOGO }}" alt="{{ SET.brand_name }} logo"><span>{{ SET.brand_name }}</span></a>
 <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>

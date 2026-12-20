@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import TemplateView
 from django.contrib.sitemaps.views import sitemap
 from . import views
 from .sitemaps import sitemaps
@@ -14,5 +15,8 @@ urlpatterns = [
  path("partners/", views.partners, name="partners"), path("testimonials/", views.testimonials, name="testimonials"),
  path("careers/", views.careers, name="careers"), path("careers/apply/", views.apply, name="apply"), path("careers/<slug:slug>/", views.apply, name="job"),
  path("subscribe/", views.subscribe, name="subscribe"),
+ path("sw.enot.js", TemplateView.as_view(template_name="sw.enot.js", content_type="application/javascript")),
+ path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
+ path("google3230673169f36f78.html", TemplateView.as_view(template_name="google3230673169f36f78.html", content_type="text/html")),
  path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"), path("robots.txt", views.robots),
 ]
