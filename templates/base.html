@@ -29,13 +29,71 @@
 </script>
 
     </head><body>
-<header class="nav" id="nav"><a class="brand" href="{% url 'home' %}"><img src="{{ LOGO }}" alt="{{ SET.brand_name }} logo"><span>{{ SET.brand_name }}</span></a>
-<button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>
-<nav><a href="{% url 'home' %}">Home</a>
-<div class="dd"><a href="{% url 'about' %}">Company ▾</a><div class="dd-menu"><a href="{% url 'about' %}">About us</a><a href="{% url 'testimonials' %}">Testimonials</a><a href="{% url 'partners' %}">Partners</a><a href="{% url 'careers' %}">Careers</a></div></div>
-<div class="dd"><a href="{% url 'services' %}">Services ▾</a><div class="dd-menu">{% for k,t in NAV %}<a href="{% url 'detail' k %}">{{ t }}</a>{% endfor %}</div></div>
-<a href="{% url 'products' %}">Products</a><div class="dd"><a href="{% url 'blog' %}">Resources ▾</a><div class="dd-menu"><a href="{% url 'blog' %}">Blog</a><a href="{% url 'ebooks' %}">Ebooks</a><a href="{% url 'faq' %}">FAQ</a><a href="{% url 'reach' %}">Global Reach</a></div></div>
-<a href="{% url 'contact' %}">Contact</a><a class="btn gold sm" href="{% url 'enquiry' %}">Request a Quote</a></nav></header>
+<header class="nav" id="nav">
+
+    <a class="brand" href="{% url 'home' %}">
+        <img src="{{ LOGO }}" alt="{{ SET.brand_name }} logo">
+        <span>{{ SET.brand_name }}</span>
+    </a>
+
+    <button class="burger" aria-label="Menu"
+        onclick="document.body.classList.toggle('open')">
+        ☰
+    </button>
+
+    <nav>
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <div class="dd">
+            <a href="{% url 'about' %}" class="dd-toggle">
+                Company ▾
+            </a>
+
+            <div class="dd-menu">
+                <a href="{% url 'about' %}">About us</a>
+                <a href="{% url 'testimonials' %}">Testimonials</a>
+                <a href="{% url 'partners' %}">Partners</a>
+                <a href="{% url 'careers' %}">Careers</a>
+            </div>
+        </div>
+
+        <div class="dd">
+            <a href="{% url 'services' %}" class="dd-toggle">
+                Services ▾
+            </a>
+
+            <div class="dd-menu">
+                {% for k,t in NAV %}
+                    <a href="{% url 'detail' k %}">{{ t }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <a href="{% url 'products' %}">Products</a>
+
+        <div class="dd">
+            <a href="{% url 'blog' %}" class="dd-toggle">
+                Resources ▾
+            </a>
+
+            <div class="dd-menu">
+                <a href="{% url 'blog' %}">Blog</a>
+                <a href="{% url 'ebooks' %}">Ebooks</a>
+                <a href="{% url 'faq' %}">FAQ</a>
+                <a href="{% url 'reach' %}">Global Reach</a>
+            </div>
+        </div>
+
+        <a href="{% url 'contact' %}">Contact</a>
+
+        <a class="btn gold sm" href="{% url 'enquiry' %}">
+            Request a Quote
+        </a>
+
+    </nav>
+
+</header>
 {% if request.GET.subscribed %}<div class="banner">Thanks for subscribing!</div>{% endif %}
 <main>{% block content %}{% endblock %}</main>
 <footer><div class="wrap fgrid"><div><div class="brand light"><img src="{{ LOGO }}" alt=""><span>{{ SET.brand_name }}</span></div><p><b>{{ SET.company_name|upper }}</b><br><i>{{ SET.slogan }}.</i></p>

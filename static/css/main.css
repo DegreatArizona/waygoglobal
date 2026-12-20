@@ -80,3 +80,56 @@ html{scroll-padding-top:120px}@media(max-width:860px){.split{grid-template-colum
     font-size: 20px;
     vertical-align: middle;
 }
+
+@media (max-width: 860px) {
+
+    .nav nav {
+        max-height: calc(100vh - 65px);
+        overflow-y: auto;
+        gap: 8px;
+    }
+
+    .nav .dd {
+        width: 100%;
+    }
+
+    .nav .dd-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 12px 0;
+        cursor: pointer;
+    }
+
+    /* Hide dropdowns by default */
+    .nav .dd .dd-menu {
+        display: none;
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* Show only the selected dropdown */
+    .nav .dd.active .dd-menu {
+        display: block;
+    }
+
+    .nav .dd-menu a {
+        display: block;
+        padding: 10px 14px;
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .nav .dd-menu a:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+}
