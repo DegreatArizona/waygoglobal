@@ -29,7 +29,7 @@ SECRET_KEY = config('DJKEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['www.waygoglobal.com', 'waygoglobal.com', 'localhost', '127.0.0.1', 'waygoglobal.vercel.app', 'waygoglobal-q5sjjv9w1-degreatarizonagmailcoms-projects.vercel.app']
+ALLOWED_HOSTS = ['www.waygoglobal.com', 'waygoglobal.com', 'localhost', '127.0.0.1', 'waygoglobal.vercel.app', 'waygoglobal-92czgr4sk-degreatarizonagmailcoms-projects.vercel.app', '.vercel.app', 'vercel.app']
 
 
 # Application definition
